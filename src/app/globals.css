@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #090b0f;
+  --color-panel: #111622;
+  --color-panel-2: #0d121c;
+  --color-active: #171e2e;
+  --color-hairline: rgba(148, 163, 184, 0.16);
+  --color-hairline-strong: rgba(148, 163, 184, 0.3);
+  --color-fg: #e6edf7;
+  --color-muted: #8794a8;
+  --color-faint: #5b677a;
+  --color-system: #38bdf8;
+  --color-rank: #818cf8;
+  --color-warn: #f59e0b;
+  --color-ok: #10b981;
+  --color-danger: #fb7185;
+
+  --font-display: "Bahnschrift", "Bahnschrift SemiCondensed", "DIN Alternate",
+    "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+
+  --ease-sharp: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(1100px 520px at 78% -10%, rgba(56, 189, 248, 0.07), transparent 60%),
+      radial-gradient(900px 480px at 0% 110%, rgba(129, 140, 248, 0.06), transparent 55%),
+      linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+    background-size: auto, auto, 56px 56px, 56px 56px;
+    background-attachment: fixed;
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.3);
+    color: #fff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  }
+
+  input[type="range"] {
+    accent-color: var(--color-system);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-system);
+    outline-offset: 2px;
+  }
+}
+
+@utility chamfer {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+@utility chamfer-sm {
+  clip-path: polygon(
+    5px 0,
+    100% 0,
+    100% calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    0 100%,
+    0 5px
+  );
+}
+
+@utility chamfer-all {
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+@utility hud-label {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+@utility hud-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+@utility hairline {
+  border: 1px solid var(--color-hairline);
+}
+
+@utility ticker {
+  animation: ticker-pulse 2.4s steps(2, end) infinite;
+}
+
+@keyframes ticker-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slash-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.rise-in {
+  animation: rise-in 180ms var(--ease-sharp) both;
+}
+
+.slash-in {
+  animation: slash-in 220ms var(--ease-sharp) both;
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 220ms var(--ease-sharp) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
